@@ -32,6 +32,10 @@ export function toProductSlug(product: Pick<Product, "name" | "code">): string {
   return `${toCategorySlug(product.name)}-${toCategorySlug(product.code)}`;
 }
 
+export function toServiceSlug(title: string): string {
+  return toCategorySlug(title);
+}
+
 export type Product = {
   id: number;
   name: string;

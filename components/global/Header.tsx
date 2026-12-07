@@ -87,24 +87,24 @@ export default function Header({ onOpenSearch }: HeaderProps) {
           >
             Products
           </a>
-          <a
-            href="#services"
+          <Link
+            href="/services"
             className="text-sm font-medium text-[#25282A] transition-colors hover:text-[#E46A2A]"
           >
             Services
-          </a>
-          <a
-            href="#industries"
+          </Link>
+          <Link
+            href="/industries"
             className="text-sm font-medium text-[#25282A] transition-colors hover:text-[#E46A2A]"
           >
             Industries
-          </a>
-          <a
-            href="#resources"
+          </Link>
+          <Link
+            href="/resources"
             className="text-sm font-medium text-[#25282A] transition-colors hover:text-[#E46A2A]"
           >
             Resources
-          </a>
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -273,15 +273,15 @@ export default function Header({ onOpenSearch }: HeaderProps) {
             <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
               Products
             </Link>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
+            <Link href="/services" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
               Services
-            </a>
-            <a href="#industries" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
+            </Link>
+            <Link href="/industries" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
               Industries
-            </a>
-            <a href="#resources" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
+            </Link>
+            <Link href="/resources" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
               Resources
-            </a>
+            </Link>
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}

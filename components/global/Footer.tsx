@@ -261,6 +261,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/contact" className="transition-colors hover:text-[#E46A2A] hover:underline underline-offset-4">
+                  Contact us
+                </a>
+              </li>
+              <li>
                 <a href="#contact" className="transition-colors hover:text-[#E46A2A] hover:underline underline-offset-4">
                   Consult an engineer
                 </a>
