@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
@@ -27,12 +28,19 @@ export const brandLogos = [
 type BrandsSectionProps = {
   selectedBrand?: string | null;
   onSelectBrand?: (brandName: string) => void;
+  showAllBrands?: boolean;
+  onViewAll?: () => void;
 };
 
 export default function BrandsSection({
   selectedBrand,
   onSelectBrand,
+  showAllBrands = false,
+  onViewAll,
 }: BrandsSectionProps) {
+  const router = useRouter();
+  const visibleBrands = showAllBrands ? brandLogos : brandLogos.slice(0, 11);
+
   const handleBrandClick = (brandName: string) => {
     if (onSelectBrand) {
       onSelectBrand(brandName);
@@ -43,8 +51,16 @@ export default function BrandsSection({
     }
   };
 
+  const handleViewAllClick = () => {
+    if (onViewAll) {
+      onViewAll();
+      return;
+    }
+    router.push("/products?brands=all#brands");
+  };
+
   return (
-    <section className="bg-white py-14 lg:py-16">
+    <section id="brands" className="scroll-mt-10 bg-white py-14 lg:py-16">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -70,7 +86,7 @@ export default function BrandsSection({
         {/* Brands Interactive Grid */}
         <Reveal delayMs={150}>
           <div className="mt-10 grid grid-cols-2 gap-px bg-[#E5E1D8] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-6">
-            {brandLogos.map((brand) => {
+            {visibleBrands.map((brand) => {
             const isSelected = selectedBrand === brand.name;
 
             return (
@@ -100,18 +116,20 @@ export default function BrandsSection({
           })}
 
           {/* View all brand products button slot */}
-          <button
-            type="button"
-            onClick={() => handleBrandClick("All")}
-            className="group flex h-28 flex-col items-center justify-center bg-white p-6 transition-all duration-200 hover:bg-[#25282A] hover:text-white"
-          >
-            <span className="text-xs font-medium text-[#747773] group-hover:text-white">
-              + View All
-            </span>
-            <span className="mt-1 text-[11px] text-[#747773] group-hover:text-white/80">
-              All Brands
-            </span>
-          </button>
+          {!showAllBrands && (
+            <button
+              type="button"
+              onClick={handleViewAllClick}
+              className="group flex h-28 flex-col items-center justify-center bg-white p-6 transition-all duration-200 hover:bg-[#25282A] hover:text-white"
+            >
+              <span className="text-xs font-medium text-[#747773] group-hover:text-white">
+                + View All
+              </span>
+              <span className="mt-1 text-[11px] text-[#747773] group-hover:text-white/80">
+                All Brands
+              </span>
+            </button>
+          )}
         </div>
         </Reveal>
       </div>

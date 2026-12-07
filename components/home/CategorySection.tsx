@@ -8,11 +8,13 @@ import Reveal from "@/components/ui/Reveal";
 type CategorySectionProps = {
   activeCategory?: ProductCategory;
   onSelectCategory?: (category: ProductCategory) => void;
+  compact?: boolean;
 };
 
 export default function CategorySection({
   activeCategory,
   onSelectCategory,
+  compact = false,
 }: CategorySectionProps) {
   const handleClick = (cat: ProductCategory) => {
     if (onSelectCategory) {
@@ -25,7 +27,11 @@ export default function CategorySection({
   };
 
   return (
-    <section className="bg-[#F4F2ED] py-12 lg:py-16">
+    <section
+      className={`bg-[#F4F2ED] ${
+        compact ? "pt-5 pb-12 lg:pt-6 lg:pb-16" : "py-12 lg:py-16"
+      }`}
+    >
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-8">

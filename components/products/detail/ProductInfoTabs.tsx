@@ -49,9 +49,9 @@ export default function ProductInfoTabs({
                 {product.code}
               </span>
             </p>
-            <div className="mt-1.5 inline-flex rounded-xs border border-[#E46A2A] bg-[#E46A2A]/5 px-3 py-1 text-xs font-semibold text-[#E46A2A]">
+            {/* <div className="mt-1.5 inline-flex rounded-xs border border-[#E46A2A] bg-[#E46A2A]/5 px-3 py-1 text-xs font-semibold text-[#E46A2A]">
               {product.code}
-            </div>
+            </div> */}
           </div>
 
           <div>
@@ -61,9 +61,9 @@ export default function ProductInfoTabs({
                 {product.capacity}
               </span>
             </p>
-            <div className="mt-1.5 inline-flex rounded-xs border border-[#E5E1D8] bg-[#F4F2ED] px-3 py-1 text-xs font-medium text-[#25282A]">
+            {/* <div className="mt-1.5 inline-flex rounded-xs border border-[#E5E1D8] bg-[#F4F2ED] px-3 py-1 text-xs font-medium text-[#25282A]">
               {product.capacity}
-            </div>
+            </div> */}
           </div>
         </div>
 

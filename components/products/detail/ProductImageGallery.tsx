@@ -47,7 +47,7 @@ export default function ProductImageGallery({
   };
 
   return (
-    <div className="min-w-0 rounded-sm bg-white p-4 shadow-[0_1px_6px_rgba(0,0,0,0.06)]">
+    <div className="min-w-0 rounded-sm bg-white p-4 shadow-[0_1px_6px_rgba(0,0,0,0.06)] lg:sticky lg:top-36">
       <div
         className="group relative flex aspect-[4/3] cursor-zoom-in items-center justify-center overflow-hidden rounded-xs bg-[#EAE8E2]"
         onMouseEnter={() => setIsZoomed(true)}
@@ -60,9 +60,8 @@ export default function ProductImageGallery({
           style={{
             transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
           }}
-          className={`h-full w-full object-cover transition-transform duration-200 ease-out ${
-            isZoomed ? "scale-[1.75]" : "scale-100"
-          }`}
+          className={`h-full w-full object-cover transition-transform duration-200 ease-out ${isZoomed ? "scale-[1.75]" : "scale-100"
+            }`}
         />
 
         {/* Carousel Controllers (No Indicators) */}
@@ -104,11 +103,10 @@ export default function ProductImageGallery({
               key={`${imgSrc}-${idx}`}
               type="button"
               onClick={() => setActiveImageIndex(idx)}
-              className={`h-14 w-14 shrink-0 overflow-hidden rounded-xs border-2 bg-white p-0.5 transition-colors ${
-                activeImageIndex === idx
+              className={`h-14 w-14 shrink-0 overflow-hidden rounded-xs border-2 bg-white p-0.5 transition-colors ${activeImageIndex === idx
                   ? "border-[#E46A2A]"
                   : "border-[#E5E1D8] hover:border-[#747773]"
-              }`}
+                }`}
             >
               <img
                 src={imgSrc}
