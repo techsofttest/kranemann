@@ -21,6 +21,17 @@ export type ProductCategory =
   | "Wire rope hoists"
   | "Cranes";
 
+export function toCategorySlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function toProductSlug(product: Pick<Product, "name" | "code">): string {
+  return `${toCategorySlug(product.name)}-${toCategorySlug(product.code)}`;
+}
+
 export type Product = {
   id: number;
   name: string;

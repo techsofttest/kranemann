@@ -7,6 +7,8 @@ import { Product } from "@/types/catalogue";
 import Reveal from "@/components/ui/Reveal";
 
 type ProductCatalogueSectionProps = {
+  title?: string;
+  embedded?: boolean;
   filteredProducts: Product[];
   compareProducts: number[];
   onToggleCompare: (id: number) => void;
@@ -15,6 +17,8 @@ type ProductCatalogueSectionProps = {
 };
 
 export default function ProductCatalogueSection({
+  title = "Most selling products.",
+  embedded = false,
   filteredProducts,
   compareProducts,
   onToggleCompare,
@@ -23,12 +27,18 @@ export default function ProductCatalogueSection({
 }: ProductCatalogueSectionProps) {
   return (
     <section id="products" className="scroll-mt-10 bg-[#F4F2ED]">
-      <div className="mx-auto max-w-[1600px] px-6 py-20 lg:px-10 lg:py-20">
+      <div
+        className={
+          embedded
+            ? "w-full"
+            : "mx-auto max-w-[1600px] px-6 py-20 lg:px-10 lg:py-20"
+        }
+      >
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-medium tracking-tight text-[#25282A] sm:text-4xl lg:text-5xl">
-                Most selling products.
+                {title}
               </h2>
             </div>
 

@@ -158,6 +158,70 @@ export const products: Product[] = [
     availability: "In stock",
     featured: true,
   },
+  ...[
+    // 13 more Electric chain hoists (total 16)
+    ...Array.from({ length: 13 }, (_, i) => ({
+      id: 11 + i,
+      name: `Electric chain hoist ${250 * (i + 2)} kg`,
+      category: "Electric chain hoists" as const,
+      code: `KCE-${250 + (i + 2) * 50}`,
+      image:
+        i % 2 === 0
+          ? "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=85"
+          : "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85",
+      description:
+        "Industrial electric chain hoist engineered for reliable continuous-duty lifting.",
+      capacity: ["250–5,000 kg", "5,000–10,000 kg", "500–2,000 kg", "1,000–3,200 kg"][i % 4],
+      lift: ["3–12 m", "6–18 m", "4–15 m"][i % 3],
+      application: ["Production & assembly", "Heavy industry", "Warehouse & logistics"][i % 3],
+      availability: (i % 3 === 0 ? "Made to order" : "In stock") as "In stock" | "Made to order",
+    })),
+    // 14 more Manual chain hoists (total 16)
+    ...Array.from({ length: 14 }, (_, i) => ({
+      id: 24 + i,
+      name: `Manual chain hoist ${500 * (i + 1)} kg`,
+      category: "Manual chain hoists" as const,
+      code: `KMC-${150 + (i + 1) * 25}`,
+      image:
+        "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85",
+      description:
+        "Durable manual hand chain hoist for maintenance, rigging, and confined workspaces.",
+      capacity: ["500–3,000 kg", "1,000–5,000 kg", "250–2,000 kg"][i % 3],
+      lift: ["3–9 m", "3–12 m", "6–15 m"][i % 3],
+      application: ["Field maintenance", "Rigging & erection", "Workshop lifting"][i % 3],
+      availability: (i % 4 === 0 ? "Made to order" : "In stock") as "In stock" | "Made to order",
+    })),
+    // 14 more Wire rope hoists (total 16)
+    ...Array.from({ length: 14 }, (_, i) => ({
+      id: 38 + i,
+      name: `Wire rope hoist ${(i + 2) * 5}T`,
+      category: "Wire rope hoists" as const,
+      code: `KWR-${300 + (i + 1) * 40}`,
+      image:
+        "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85",
+      description:
+        "High-capacity wire rope hoist with precision drum grooving and dual braking.",
+      capacity: ["5–25 tonnes", "10–50 tonnes", "2–16 tonnes"][i % 3],
+      lift: ["6–24 m", "9–30 m", "12–36 m"][i % 3],
+      application: ["Steel & manufacturing", "Heavy fabrication", "Power & energy"][i % 3],
+      availability: (i % 2 === 0 ? "Made to order" : "In stock") as "In stock" | "Made to order",
+    })),
+    // 13 more Cranes (total 16)
+    ...Array.from({ length: 13 }, (_, i) => ({
+      id: 52 + i,
+      name: `Industrial overhead crane ${10 + i * 5}T`,
+      category: "Cranes" as const,
+      code: `KCR-${600 + (i + 1) * 50}`,
+      image:
+        "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=85",
+      description:
+        "Engineered overhead bridge and gantry crane system tailored to facility span.",
+      capacity: ["10–80 tonnes", "5–40 tonnes", "20–100 tonnes"][i % 3],
+      lift: ["Custom Span", "6–18 m", "9–24 m"][i % 3],
+      application: ["Container & Cargo Handling", "Heavy manufacturing", "Outdoor yards"][i % 3],
+      availability: (i % 3 === 0 ? "In stock" : "Made to order") as "In stock" | "Made to order",
+    })),
+  ],
 ];
 
 export const categories: CategoryItem[] = [

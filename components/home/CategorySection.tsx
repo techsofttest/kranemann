@@ -1,75 +1,14 @@
 "use client";
 
-import { ProductCategory } from "@/types/catalogue";
+import Link from "next/link";
+import { ProductCategory, toCategorySlug } from "@/types/catalogue";
+import { categoryCards } from "@/data/categories";
 import Reveal from "@/components/ui/Reveal";
 
 type CategorySectionProps = {
   activeCategory?: ProductCategory;
   onSelectCategory?: (category: ProductCategory) => void;
 };
-
-export const categoryCards = [
-  {
-    title: "Electric Chain Hoists",
-    image: "/products/categories/Industrial Orange Electric Chain Hoist.png",
-    matchingCategory: "Electric chain hoists" as ProductCategory,
-  },
-  {
-    title: "Manual Chain Hoists",
-    image: "/products/categories/Industrial Chain Hoist Product Photo.png",
-    matchingCategory: "Manual chain hoists" as ProductCategory,
-  },
-  {
-    title: "Wire Rope Hoists",
-    image: "/products/categories/Industrial Orange Wire Rope Hoist.png",
-    matchingCategory: "Wire rope hoists" as ProductCategory,
-  },
-  {
-    title: "Hoist/Trolley Parts",
-    image: "/products/categories/Industrial Trolley Hoist Wheel Assembly.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-  {
-    title: "Trolleys/Beam Clamps",
-    image: "/products/categories/Industrial Orange Beam Trolley Assembly.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-  {
-    title: "VFD-Motor Controls",
-    image: "/products/categories/Industrial Drive Controller with Orange Accents.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-  {
-    title: "Pendant/PB Stations",
-    image: "/products/categories/Industrial Orange Pendant Control Station.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-  {
-    title: "Radio Controls",
-    image: "/products/categories/Industrial Orange Joystick Transmitter.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-  {
-    title: "Electrification",
-    image: "/products/categories/Industrial Overhead Conductor Rail Assembly.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-  {
-    title: "Cranes",
-    image: "/products/categories/Orange and Black Industrial Overhead Crane.png",
-    matchingCategory: "Cranes" as ProductCategory,
-  },
-  {
-    title: "Below The Hook",
-    image: "/products/categories/Industrial Lifting Spreader Beam.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-  {
-    title: "Clearance Items",
-    image: "/products/categories/Clearance Items.png",
-    matchingCategory: "All products" as ProductCategory,
-  },
-];
 
 export default function CategorySection({
   activeCategory,
@@ -108,11 +47,15 @@ export default function CategorySection({
 
             return (
               <Reveal key={item.title} delayMs={(index % 6) * 50} className="h-full">
-                <button
-                  type="button"
-                  onClick={() => handleClick(item.matchingCategory)}
+                <Link
+                  href={`/products/${toCategorySlug(item.title)}`}
+                  onClick={() => {
+                    if (onSelectCategory) {
+                      onSelectCategory(item.matchingCategory);
+                    }
+                  }}
                   className={`group flex h-full w-full flex-col items-center justify-between p-4 text-center transition-all duration-300 ${isSelected
-                    ? "bg-white text-white shadow-md ring-2 ring-[#E46A2A]"
+                    ? "bg-white text-[#25282A] shadow-md ring-2 ring-[#E46A2A]"
                     : "bg-white text-[#25282A] hover:-translate-y-1 hover:bg-white hover:shadow-md"
                     }`}
                 >
@@ -126,12 +69,12 @@ export default function CategorySection({
                   </div>
 
                   <span
-                    className={`mt-3.5 line-clamp-2 text-xs font-medium uppercase tracking-tight sm:text-sm ${isSelected ? "text-white" : "text-[#25282A] group-hover:text-[#E46A2A]"
+                    className={`mt-3.5 line-clamp-2 text-xs font-medium uppercase tracking-tight sm:text-sm ${isSelected ? "text-[#E46A2A]" : "text-[#25282A] group-hover:text-[#E46A2A]"
                       }`}
                   >
                     {item.title}
                   </span>
-                </button>
+                </Link>
               </Reveal>
             );
           })}

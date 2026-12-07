@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useRef } from "react";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { allEquipmentCategories, ProductCategory } from "@/types/catalogue";
 import { useSearchContext } from "@/context/SearchContext";
+import { useCartContext } from "@/context/CartContext";
 
 type HeaderProps = {
   onOpenSearch: () => void;
@@ -12,6 +14,7 @@ type HeaderProps = {
 export default function Header({ onOpenSearch }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { activeCategory, setActiveCategory } = useSearchContext();
+  const { totalCount } = useCartContext();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -58,7 +61,7 @@ export default function Header({ onOpenSearch }: HeaderProps) {
     <header className="sticky top-0 z-50 w-full bg-[#f8f9fa] text-[#25282A] border-b border-gray-200/80 shadow-xs">
       {/* Top Main Navigation Bar */}
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 lg:px-10">
-        <a href="#" className="shrink-0">
+        <a href="/" className="shrink-0">
           <img
             src="/logo/AWC-logo.png"
             alt="AWC"
@@ -68,7 +71,7 @@ export default function Header({ onOpenSearch }: HeaderProps) {
 
         <nav className="hidden items-center gap-9 lg:flex">
           <a
-            href="#products"
+            href="/products"
             className="text-sm font-medium text-[#25282A] transition-colors hover:text-[#E46A2A]"
           >
             Products
@@ -105,16 +108,16 @@ export default function Header({ onOpenSearch }: HeaderProps) {
             </span>
           </button>
 
-          <a
-            href="#contact"
+          <Link
+            href="/cart"
             className="relative flex h-10 w-10 items-center justify-center rounded-sm border border-gray-300 bg-white text-[#25282A] transition-colors hover:border-[#E46A2A] hover:text-[#E46A2A]"
             aria-label="Shopping Cart"
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#E46A2A] text-[10px] font-semibold text-white">
-              0
+              {totalCount}
             </span>
-          </a>
+          </Link>
 
           <a
             href="#contact"
@@ -139,7 +142,7 @@ export default function Header({ onOpenSearch }: HeaderProps) {
       </div>
 
       {/* Categories Horizontal Draggable Scroll Strip without Icons */}
-      <div className="bg-[#eeeff1] border-b border-gray-200">
+      <div className="bg-[#eeeff1] border-b border-gray-100">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
           <div
             ref={scrollRef}
@@ -176,9 +179,9 @@ export default function Header({ onOpenSearch }: HeaderProps) {
       {mobileMenuOpen && (
         <div className="bg-[#f8f9fa] border-b border-gray-200 px-6 py-8 lg:hidden">
           <nav className="flex flex-col gap-6">
-            <a href="#products" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
+            <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
               Products
-            </a>
+            </Link>
             <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-[#25282A] font-medium hover:text-[#E46A2A]">
               Services
             </a>
