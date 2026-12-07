@@ -13,6 +13,7 @@ import CheckoutMethodSelectors, {
   ShippingMethod,
 } from "@/components/checkout/CheckoutMethodSelectors";
 import CheckoutOrderSummary from "@/components/checkout/CheckoutOrderSummary";
+import OrderSuccessModal from "@/components/checkout/OrderSuccessModal";
 
 export default function CheckoutView() {
   const { selectedItems, clearCart } = useCartContext();
@@ -44,11 +45,7 @@ export default function CheckoutView() {
     clearCart();
   };
 
-  if (orderPlaced) {
-    return <CheckoutStatusState type="success" />;
-  }
-
-  if (selectedItems.length === 0) {
+  if (!orderPlaced && selectedItems.length === 0) {
     return <CheckoutStatusState type="empty" />;
   }
 
@@ -102,6 +99,8 @@ export default function CheckoutView() {
           paymentMethod={paymentMethod}
         />
       </form>
+
+      <OrderSuccessModal isOpen={orderPlaced} />
     </section>
   );
 }

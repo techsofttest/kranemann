@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { categoryCards } from "@/data/categories";
 import CategoryProductsView from "@/components/products/category/CategoryProductsView";
@@ -10,7 +11,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function CategoryProductsPage({
+async function CategoryProductsContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -25,13 +26,13 @@ export default async function CategoryProductsPage({
     !matchedCategory || matchedCategory.matchingCategory === "All products"
       ? products
       : products.filter(
-        (product) => product.category === matchedCategory.matchingCategory
-      );
+          (product) => product.category === matchedCategory.matchingCategory
+        );
 
   const pageTitle = matchedCategory?.title ?? "Products";
 
   return (
-    <main className="min-h-screen bg-[#F4F2ED] text-[#25282A]">
+    <>
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -44,6 +45,20 @@ export default async function CategoryProductsPage({
         pageTitle={pageTitle}
         categoryProducts={categoryProducts}
       />
+    </>
+  );
+}
+
+export default function CategoryProductsPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <main className="min-h-screen bg-[#F4F2ED] text-[#25282A]">
+      <Suspense fallback={<div className="min-h-screen bg-[#F4F2ED]" />}>
+        <CategoryProductsContent params={params} />
+      </Suspense>
     </main>
   );
 }

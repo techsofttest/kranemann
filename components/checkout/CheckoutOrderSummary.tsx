@@ -99,7 +99,7 @@ export default function CheckoutOrderSummary({
       <div className="space-y-2.5 pt-4 text-xs text-[#747773]">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[#E46A2A]" />
-          <span>Kranemann Trade & Engineering Assurance</span>
+          <span>AWC Trade & Engineering Assurance</span>
         </div>
         <div className="flex items-center gap-2">
           <Truck className="h-4 w-4 shrink-0 text-[#E46A2A]" />

@@ -60,7 +60,7 @@ export default function CartView() {
           <div className="rounded-sm bg-white shadow-[0_1px_6px_rgba(0,0,0,0.06)]">
             {/* <div className="flex items-center justify-between border-b border-[#E5E1D8] px-5 py-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#25282A]">
-                Kranemann Industrial Supply
+                AWC Industrial Supply
               </span>
               <span className="text-xs text-[#747773]">
                 Verified OEM Equipment

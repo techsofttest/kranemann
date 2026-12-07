@@ -27,6 +27,17 @@ export default function CheckoutAddressForm({
     onChange({ ...values, [field]: value });
   };
 
+  const isEmailValid =
+    values.email.trim() === "" ||
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim());
+
+  const phoneDigits = values.phone.replace(/\D/g, "");
+  const isPhoneValid =
+    values.phone.trim() === "" ||
+    (/^\+?[\d\s\-()]+$/.test(values.phone.trim()) &&
+      phoneDigits.length >= 7 &&
+      phoneDigits.length <= 15);
+
   return (
     <div className="rounded-sm bg-white p-6 shadow-[0_1px_6px_rgba(0,0,0,0.06)]">
       <h2 className="font-[family-name:var(--font-space-grotesk)] text-base font-semibold text-[#25282A]">
@@ -69,8 +80,17 @@ export default function CheckoutAddressForm({
             required
             value={values.email}
             onChange={(e) => update("email", e.target.value)}
-            className="mt-1 w-full rounded-sm border border-[#E5E1D8] px-3 py-2 text-sm text-[#25282A] focus:border-[#E46A2A] focus:outline-none"
+            className={`mt-1 w-full rounded-sm border px-3 py-2 text-sm text-[#25282A] focus:outline-none ${
+              isEmailValid
+                ? "border-[#E5E1D8] focus:border-[#E46A2A]"
+                : "border-red-500 focus:border-red-500"
+            }`}
           />
+          {!isEmailValid && (
+            <p className="mt-1 text-[11px] text-red-600">
+              Please enter a valid email address.
+            </p>
+          )}
         </div>
 
         <div>
@@ -82,8 +102,17 @@ export default function CheckoutAddressForm({
             required
             value={values.phone}
             onChange={(e) => update("phone", e.target.value)}
-            className="mt-1 w-full rounded-sm border border-[#E5E1D8] px-3 py-2 text-sm text-[#25282A] focus:border-[#E46A2A] focus:outline-none"
+            className={`mt-1 w-full rounded-sm border px-3 py-2 text-sm text-[#25282A] focus:outline-none ${
+              isPhoneValid
+                ? "border-[#E5E1D8] focus:border-[#E46A2A]"
+                : "border-red-500 focus:border-red-500"
+            }`}
           />
+          {!isPhoneValid && (
+            <p className="mt-1 text-[11px] text-red-600">
+              Please enter a valid phone number (7–15 digits).
+            </p>
+          )}
         </div>
 
         <div className="sm:col-span-2">

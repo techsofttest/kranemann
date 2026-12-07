@@ -137,7 +137,7 @@ export default function ProductOrderSidebar({
       {/* Protections & Compliance */}
       <div className="space-y-2.5 border-t border-[#E5E1D8] pt-4 text-xs text-[#25282A]">
         <p className="font-semibold text-[#25282A]">
-          Kranemann Engineering Assurance
+          AWC Engineering Assurance
         </p>
         <div className="flex items-center gap-2 text-[#747773]">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[#E46A2A]" />

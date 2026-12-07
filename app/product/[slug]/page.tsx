@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductDetailView from "@/components/products/detail/ProductDetailView";
@@ -11,7 +12,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ProductDetailPage({
+async function ProductDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -30,7 +31,7 @@ export default async function ProductDetailPage({
   );
 
   return (
-    <main className="min-h-screen bg-white text-[#25282A]">
+    <>
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -43,6 +44,20 @@ export default async function ProductDetailPage({
       <ProductDetailView product={product} />
 
       <RelatedProductsCarousel products={relatedProducts} />
+    </>
+  );
+}
+
+export default function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <main className="min-h-screen bg-white text-[#25282A]">
+      <Suspense fallback={<div className="min-h-screen bg-white" />}>
+        <ProductDetailContent params={params} />
+      </Suspense>
     </main>
   );
 }

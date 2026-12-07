@@ -2,10 +2,20 @@
 
 import Link from "next/link";
 import { useState, useRef } from "react";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import {
+  ChevronDown,
+  LogOut,
+  Menu,
+  Package,
+  Search,
+  ShoppingBag,
+  User,
+  X,
+} from "lucide-react";
 import { allEquipmentCategories, ProductCategory } from "@/types/catalogue";
 import { useSearchContext } from "@/context/SearchContext";
 import { useCartContext } from "@/context/CartContext";
+import { useAuthContext } from "@/context/AuthContext";
 
 type HeaderProps = {
   onOpenSearch: () => void;
@@ -15,6 +25,7 @@ export default function Header({ onOpenSearch }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { activeCategory, setActiveCategory } = useSearchContext();
   const { totalCount } = useCartContext();
+  const { user, initials, openLoginModal, logout } = useAuthContext();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -119,13 +130,93 @@ export default function Header({ onOpenSearch }: HeaderProps) {
             </span>
           </Link>
 
-          <a
-            href="#contact"
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-gray-300 bg-white text-[#25282A] transition-colors hover:border-[#E46A2A] hover:text-[#E46A2A]"
-            aria-label="User Account"
-          >
-            <User className="h-4 w-4" />
-          </a>
+          {/* Profile / Login Hover Dropdown (Flipkart style) */}
+          <div className="group relative">
+            <Link
+              href="/profile"
+              className="flex h-10 items-center gap-2 rounded-sm border border-gray-300 bg-white px-3 text-xs font-medium text-[#25282A] transition-colors hover:border-[#E46A2A] hover:text-[#E46A2A]"
+              aria-label="User Account"
+            >
+              {user ? (
+                <>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E46A2A] text-[10px] font-bold text-white">
+                    {initials}
+                  </span>
+                  <span className="max-w-[90px] truncate">
+                    {user.name.split(" ")[0]}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <User className="h-4 w-4" />
+                  <span>Login</span>
+                </>
+              )}
+              <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
+            </Link>
+
+            {/* Dropdown Menu */}
+            <div className="pointer-events-none invisible absolute right-0 top-full z-50 w-56 pt-2 opacity-0 transition-all duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+              <div className="rounded-sm border border-[#E5E1D8] bg-white py-2 shadow-lg">
+                {user ? (
+                  <>
+                    <div className="flex items-center gap-2.5 border-b border-[#E5E1D8] px-4 py-2.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E46A2A] text-xs font-bold text-white">
+                        {initials}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[11px] text-[#747773]">Hello,</p>
+                        <p className="truncate text-xs font-semibold text-[#25282A]">
+                          {user.name}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Link
+                      href="/profile"
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-medium text-[#25282A] transition-colors hover:bg-[#F4F2ED] hover:text-[#E46A2A]"
+                    >
+                      <User className="h-4 w-4 text-[#747773]" />
+                      <span>My Profile</span>
+                    </Link>
+
+                    <Link
+                      href="/profile?tab=orders"
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-medium text-[#25282A] transition-colors hover:bg-[#F4F2ED] hover:text-[#E46A2A]"
+                    >
+                      <Package className="h-4 w-4 text-[#747773]" />
+                      <span>Orders</span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={logout}
+                      className="flex w-full items-center gap-2.5 border-t border-[#E5E1D8] px-4 py-2.5 text-left text-xs font-medium text-[#25282A] transition-colors hover:bg-[#F4F2ED] hover:text-red-600"
+                    >
+                      <LogOut className="h-4 w-4 text-[#747773]" />
+                      <span>Logout</span>
+                    </button>
+                  </>
+                ) : (
+                  <div className="p-3">
+                    <button
+                      type="button"
+                      onClick={openLoginModal}
+                      className="flex w-full items-center justify-center rounded-sm bg-[#E46A2A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#C95720]"
+                    >
+                      Login
+                    </button>
+                    {/* <Link
+                      href="/profile"
+                      className="mt-2 block text-center text-[11px] font-medium text-[#747773] hover:text-[#E46A2A]"
+                    >
+                      Go to Profile
+                    </Link> */}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
 
         <button
