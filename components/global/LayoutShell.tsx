@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
 import SearchModal from "@/components/global/SearchModal";
+import CartDrawer from "@/components/cart/CartDrawer";
 import { SearchProvider, useSearchContext } from "@/context/SearchContext";
 import { CartProvider } from "@/context/CartContext";
 
@@ -33,6 +34,7 @@ function ShellContent({ children }: { children: ReactNode }) {
       {children}
 
       <Footer />
+      <CartDrawer />
     </>
   );
 }

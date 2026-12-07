@@ -20,6 +20,9 @@ type CartContextValue = {
   items: CartItem[];
   totalCount: number;
   selectedItems: CartItem[];
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: number) => void;
   updateQuantity: (productId: number, quantity: number) => void;
@@ -35,6 +38,10 @@ const STORAGE_KEY = "kranemann_cart_v1";
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const openDrawer = () => setDrawerOpen(true);
+  const closeDrawer = () => setDrawerOpen(false);
 
   useEffect(() => {
     try {
@@ -120,6 +127,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         items,
         totalCount,
         selectedItems,
+        drawerOpen,
+        openDrawer,
+        closeDrawer,
         addToCart,
         removeFromCart,
         updateQuantity,

@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { Check, Loader2, ShoppingBag } from "lucide-react";
 import { Product, toCategorySlug, toProductSlug } from "@/types/catalogue";
 import { Button } from "@/components/ui/Button";
 import { getProductMeta } from "@/data/products";
@@ -15,8 +16,22 @@ type ProductCardProps = {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const meta = getProductMeta(product);
-  const { addToCart } = useCartContext();
+  const { addToCart, openDrawer } = useCartContext();
+  const [cartStatus, setCartStatus] = useState<"idle" | "loading" | "added">(
+    "idle"
+  );
   const detailHref = `/product/${toProductSlug(product)}`;
+
+  const handleAddToCart = () => {
+    if (cartStatus !== "idle") return;
+    setCartStatus("loading");
+    setTimeout(() => {
+      addToCart(product, 1);
+      setCartStatus("added");
+      openDrawer();
+      setTimeout(() => setCartStatus("idle"), 1800);
+    }, 450);
+  };
 
   return (
     <article className="rounded-lg overflow-hidden bg-white group flex flex-col justify-between transition-all">
@@ -73,13 +88,24 @@ export default function ProductCard({ product }: ProductCardProps) {
           variant="primary"
           color="orange"
           size="sm"
-          icon={<ShoppingBag className="h-3.5 w-3.5" />}
+          icon={
+            cartStatus === "loading" ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : cartStatus === "added" ? (
+              <Check className="h-3.5 w-3.5" />
+            ) : (
+              <ShoppingBag className="h-3.5 w-3.5" />
+            )
+          }
           className="w-full"
-          onClick={() => {
-            addToCart(product, 1);
-          }}
+          disabled={cartStatus === "loading"}
+          onClick={handleAddToCart}
         >
-          Add to Cart
+          {cartStatus === "loading"
+            ? "Adding..."
+            : cartStatus === "added"
+              ? "Added to Cart"
+              : "Add to Cart"}
         </Button>
       </div>
     </article>
