@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useCartContext } from "@/context/CartContext";
 import { getProductMeta } from "@/data/products";
+import { Button } from "@/components/ui/Button";
 
 type ShippingMethod = "standard" | "express";
 type PaymentMethod = "po" | "wire" | "card";
@@ -334,62 +335,61 @@ export default function CheckoutView() {
             </div>
           </div>
 
-          {/* 4. Order Items Review */}
-          <div className="rounded-sm bg-white p-6 shadow-[0_1px_6px_rgba(0,0,0,0.06)]">
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-base font-semibold text-[#25282A]">
-              4. Review Equipment ({selectedItems.length})
-            </h2>
-
-            <div className="mt-4 divide-y divide-[#E5E1D8]">
-              {selectedItems.map(({ product, quantity }) => {
-                const meta = getProductMeta(product);
-                return (
-                  <div
-                    key={product.id}
-                    className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
-                  >
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="h-14 w-16 rounded-xs bg-[#EAE8E2] object-cover"
-                      />
-                      <div>
-                        <p className="text-xs font-semibold text-[#E46A2A]">
-                          {product.code}
-                        </p>
-                        <p className="line-clamp-1 text-sm font-medium text-[#25282A]">
-                          {meta.fullName}
-                        </p>
-                        <p className="text-xs text-[#747773]">
-                          Qty: {quantity} • {product.capacity}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="shrink-0 text-sm font-bold text-[#25282A]">
-                      {meta.price}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+          {/* Place Order Button below form */}
+          <div className="pt-2">
+            <Button
+              type="submit"
+              variant="primary"
+              color="orange"
+              size="lg"
+              icon={<ShieldCheck className="h-4 w-4" />}
+              iconPosition="left"
+              className="w-full justify-center sm:w-auto sm:min-w-[240px]"
+            >
+              Place Order
+            </Button>
           </div>
         </div>
 
-        {/* Right Column: Sticky Order Summary */}
+        {/* Right Column: Sticky Order Summary with Compact Order Items */}
         <aside className="min-w-0 rounded-sm bg-white p-6 shadow-[0_1px_6px_rgba(0,0,0,0.06)] lg:sticky lg:top-36">
           <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#25282A]">
-            Order Summary
+            Order Summary ({totalUnits})
           </h2>
 
-          <div className="mt-4 space-y-2.5 border-b border-[#E5E1D8] pb-4 text-sm">
-            <div className="flex justify-between text-[#747773]">
-              <span>Equipment ({totalUnits} units)</span>
-              <span className="font-medium text-[#25282A]">
-                {selectedItems.length} line{selectedItems.length === 1 ? "" : "s"}
-              </span>
-            </div>
+          {/* Compact Order Items */}
+          <div className="mt-4 max-h-64 divide-y divide-[#E5E1D8] overflow-y-auto border-b border-[#E5E1D8] pb-3 custom-scrollbar">
+            {selectedItems.map(({ product, quantity }) => {
+              const meta = getProductMeta(product);
+              return (
+                <div
+                  key={product.id}
+                  className="flex items-center justify-between gap-3 py-2.5 first:pt-0"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="h-10 w-12 shrink-0 rounded-xs bg-[#EAE8E2] object-cover"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-medium text-[#25282A]">
+                        {product.name}
+                      </p>
+                      <p className="text-[11px] text-[#747773]">
+                        Qty: {quantity}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="shrink-0 text-xs font-semibold text-[#25282A]">
+                    {meta.price}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 space-y-2 border-b border-[#E5E1D8] pb-4 text-sm">
             <div className="flex justify-between text-[#747773]">
               <span>Freight method</span>
               <span className="font-medium text-[#25282A]">
@@ -406,16 +406,7 @@ export default function CheckoutView() {
             </div>
           </div>
 
-          <div className="py-5">
-            <button
-              type="submit"
-              className="flex w-full items-center justify-center rounded-full bg-[#E46A2A] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#C95720]"
-            >
-              Place Order
-            </button>
-          </div>
-
-          <div className="space-y-2.5 border-t border-[#E5E1D8] pt-4 text-xs text-[#747773]">
+          <div className="space-y-2.5 pt-4 text-xs text-[#747773]">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#E46A2A]" />
               <span>Kranemann Trade & Engineering Assurance</span>
